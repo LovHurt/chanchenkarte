@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Almanya Fırsat Kartı Puan Hesaplayıcı</title>
+    <title>Almanya Firsat Karti Puan Hesaplayici</title>
     <meta
       name="description"
-      content="Almanya Fırsat Kartı için tahmini puanını hesapla. Türkçe, basit ve resmi kriterlere dayalı ön değerlendirme aracı."
+      content="Almanya Firsat Karti icin tahmini puanini hesapla. Turkce, basit ve resmi kriterlere dayali on degerlendirme araci."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -19,91 +19,122 @@
   <body>
     <div class="page-shell">
       <header class="hero">
-        <p class="eyebrow">Türkiye'den başvuru düşünenler için</p>
-        <h1>Almanya Fırsat Kartı tahmini puanını hızlıca gör</h1>
-        <p class="hero-copy">
-          Bu araç, Almanya'nın Chancenkarte kriterlerine göre yaklaşık bir ön
-          değerlendirme yapar. Nihai karar her zaman Alman dış temsilcilikleri
-          ve yetkili kurumlarındadır.
-        </p>
-        <div class="hero-badges" aria-label="Araç özellikleri">
+        <div class="hero-main">
+          <div>
+            <p class="eyebrow">Turkiye'den basvuru dusunenler icin</p>
+            <h1>Firsat Karti puanini hizlica gor</h1>
+          </div>
+          <p class="hero-copy">
+            Kisa bir on kontrol. Nihai karar resmi kurumlarindir.
+          </p>
+        </div>
+        <div class="hero-badges" aria-label="Arac ozellikleri">
           <span>Tahmini puan</span>
-          <span>Temel uygunluk kontrolü</span>
-          <span>Basit Türkçe</span>
+          <span>Tek tek soru akisi</span>
+          <span>Basit Turkce</span>
         </div>
       </header>
 
       <main class="layout">
         <form class="card form-card" id="opportunity-form">
-          <section class="form-section">
-            <div class="section-heading">
-              <p class="section-step">1. Temel uygunluk</p>
-              <h2>Önce başvuru tabanını kontrol et</h2>
+          <div class="wizard-meta">
+            <p class="section-step" id="step-label">1. soru</p>
+            <div class="progress-track" aria-hidden="true">
+              <span id="progress-bar"></span>
             </div>
+          </div>
 
+          <section class="question-screen is-active" data-step="1" data-group="hasFormalQualification">
+            <div class="section-heading">
+              <p class="section-step">Temel uygunluk</p>
+              <h2>Basvuru tabanini once netlestir</h2>
+              <p class="question-note">Bu soru, puan hesabina girmeden once basvuru temelinin olup olmadigini anlamak icin var.</p>
+            </div>
             <fieldset class="question-group">
               <legend>
-                Almanya dışında alınmış, devletçe tanınan bir üniversite diploman
-                veya en az 2 yıllık mesleki yeterliliğin var mı?
+                Almanya disinda alinmis, devletce taninan bir universite diploman
+                veya en az 2 yillik mesleki yeterliligin var mi?
               </legend>
               <label class="choice">
-                <input type="radio" name="hasFormalQualification" value="yes" checked />
+                <input type="radio" name="hasFormalQualification" value="yes" />
                 <span>Evet</span>
               </label>
               <label class="choice">
                 <input type="radio" name="hasFormalQualification" value="no" />
-                <span>Hayır</span>
+                <span>Hayir</span>
               </label>
             </fieldset>
+            <div class="wizard-actions">
+              <button type="button" class="nav-button is-secondary" data-action="back" disabled>Geri</button>
+            </div>
+          </section>
 
+          <section class="question-screen" data-step="2" data-group="hasFullRecognition">
+            <div class="section-heading">
+              <p class="section-step">Temel uygunluk</p>
+              <h2>Denklik durumunu sec</h2>
+              <p class="question-note">Tam denklik varsa puan sisteminden ayri bir yol da acilabilir.</p>
+            </div>
             <fieldset class="question-group">
               <legend>
-                Almanya'da tam denklik ya da Almanya'dan alınmış diploma/eğitim
-                durumun var mı?
+                Almanya'da tam denklik ya da Almanya'dan alinmis diploma/egitim
+                durumun var mi?
               </legend>
               <label class="choice">
-                <input type="radio" name="hasFullRecognition" value="no" checked />
-                <span>Hayır</span>
+                <input type="radio" name="hasFullRecognition" value="no" />
+                <span>Hayir</span>
               </label>
               <label class="choice">
                 <input type="radio" name="hasFullRecognition" value="yes" />
                 <span>Evet</span>
               </label>
             </fieldset>
+            <div class="wizard-actions">
+              <button type="button" class="nav-button is-secondary" data-action="back">Geri</button>
+            </div>
+          </section>
 
+          <section class="question-screen" data-step="3" data-group="meetsLanguageThreshold">
+            <div class="section-heading">
+              <p class="section-step">Temel uygunluk</p>
+              <h2>Dil esigini geciyor musun?</h2>
+              <p class="question-note">Burada baraj mantigi var. Minimum belge olmadan puan tek basina yeterli olmuyor.</p>
+            </div>
             <fieldset class="question-group">
               <legend>
-                Geçerli bir dil belgen var mı? En az Almanca A1 veya İngilizce B2
+                Gecerli bir dil belgen var mi? En az Almanca A1 veya Ingilizce B2
                 gerekiyor.
               </legend>
               <label class="choice">
-                <input type="radio" name="meetsLanguageThreshold" value="yes" checked />
+                <input type="radio" name="meetsLanguageThreshold" value="yes" />
                 <span>Evet</span>
               </label>
               <label class="choice">
                 <input type="radio" name="meetsLanguageThreshold" value="no" />
-                <span>Hayır</span>
+                <span>Hayir</span>
               </label>
             </fieldset>
-
             <div class="info-note">
-              <strong>Finansman notu:</strong> Fırsat Kartı için yaşam masrafını
-              karşılayabildiğini ayrıca göstermen gerekir. Resmi kaynakta 2026
-              için bloke hesap veya eşdeğeriyle aylık net <span id="finance-amount">1.091 €</span>
+              <strong>Finansman notu:</strong> Firsat Karti icin yasam masrafini
+              ayrica gostermen gerekir. Resmi kaynakta 2026 icin bloke hesap veya
+              esdegeriyle aylik net <span id="finance-amount">1.091 EUR</span>
               seviyesi referans veriliyor.
+            </div>
+            <div class="wizard-actions">
+              <button type="button" class="nav-button is-secondary" data-action="back">Geri</button>
             </div>
           </section>
 
-          <section class="form-section">
+          <section class="question-screen" data-step="4" data-group="partialRecognition">
             <div class="section-heading">
-              <p class="section-step">2. Puan getiren kriterler</p>
-              <h2>Şartlarını seç, puanın anında güncellensin</h2>
+              <p class="section-step">Puan kriterleri</p>
+              <h2>Kismi denklik durumunu sec</h2>
+              <p class="question-note">Kismi denklik veya telafi sarti, puan hesabinda en guclu kalemlerden biri olabilir.</p>
             </div>
-
             <fieldset class="question-group">
-              <legend>Kısmi denklik veya düzenlenmiş meslekte telafi şartı var mı?</legend>
+              <legend>Kismi denklik veya duzenlenmis meslekte telafi sarti var mi?</legend>
               <label class="choice">
-                <input type="radio" name="partialRecognition" value="no" checked />
+                <input type="radio" name="partialRecognition" value="no" />
                 <span>Yok</span>
               </label>
               <label class="choice">
@@ -111,39 +142,69 @@
                 <span>Evet, var</span>
               </label>
             </fieldset>
+            <div class="wizard-actions">
+              <button type="button" class="nav-button is-secondary" data-action="back">Geri</button>
+            </div>
+          </section>
 
+          <section class="question-screen" data-step="5" data-group="shortageOccupation">
+            <div class="section-heading">
+              <p class="section-step">Puan kriterleri</p>
+              <h2>Meslek alanini isaretle</h2>
+              <p class="question-note">Bazi meslek alanlari Almanya tarafinda daha fazla ihtiyac goruyor.</p>
+            </div>
             <fieldset class="question-group">
-              <legend>Mesleğin Almanya'nın ihtiyaç duyduğu alanlardan biri mi?</legend>
+              <legend>Meslegin Almanya'nin ihtiyac duydugu alanlardan biri mi?</legend>
               <label class="choice">
-                <input type="radio" name="shortageOccupation" value="no" checked />
-                <span>Bilmiyorum / hayır</span>
+                <input type="radio" name="shortageOccupation" value="no" />
+                <span>Bilmiyorum / hayir</span>
               </label>
               <label class="choice">
                 <input type="radio" name="shortageOccupation" value="yes" />
                 <span>Evet</span>
               </label>
             </fieldset>
+            <div class="wizard-actions">
+              <button type="button" class="nav-button is-secondary" data-action="back">Geri</button>
+            </div>
+          </section>
 
+          <section class="question-screen" data-step="6" data-group="experience">
+            <div class="section-heading">
+              <p class="section-step">Puan kriterleri</p>
+              <h2>Tecrubeyi sec</h2>
+              <p class="question-note">Burada resmi mantik, son yillarda edinilmis ilgili is deneyimine bakiyor.</p>
+            </div>
             <fieldset class="question-group">
-              <legend>Mezuniyet sonrası ilgili iş tecrüben ne kadar?</legend>
+              <legend>Mezuniyet sonrasi ilgili is tecruben ne kadar?</legend>
               <label class="choice">
-                <input type="radio" name="experience" value="0" checked />
-                <span>2 yılın altında</span>
+                <input type="radio" name="experience" value="0" />
+                <span>2 yilin altinda</span>
               </label>
               <label class="choice">
                 <input type="radio" name="experience" value="2" />
-                <span>Son 5 yılda en az 2 yıl</span>
+                <span>Son 5 yilda en az 2 yil</span>
               </label>
               <label class="choice">
                 <input type="radio" name="experience" value="3" />
-                <span>Son 7 yılda en az 5 yıl</span>
+                <span>Son 7 yilda en az 5 yil</span>
               </label>
             </fieldset>
+            <div class="wizard-actions">
+              <button type="button" class="nav-button is-secondary" data-action="back">Geri</button>
+            </div>
+          </section>
 
+          <section class="question-screen" data-step="7" data-group="germanLevel">
+            <div class="section-heading">
+              <p class="section-step">Puan kriterleri</p>
+              <h2>Almanca seviyeni sec</h2>
+              <p class="question-note">Seviye arttikca puan katkisi da artar. Belgeyle ispatlanabilir olan duzeyi dusun.</p>
+            </div>
             <fieldset class="question-group">
               <legend>Almanca seviyen ne?</legend>
               <label class="choice">
-                <input type="radio" name="germanLevel" value="A1" checked />
+                <input type="radio" name="germanLevel" value="A1" />
                 <span>A1</span>
               </label>
               <label class="choice">
@@ -156,27 +217,47 @@
               </label>
               <label class="choice">
                 <input type="radio" name="germanLevel" value="B2plus" />
-                <span>B2 veya üstü</span>
+                <span>B2 veya ustu</span>
               </label>
             </fieldset>
+            <div class="wizard-actions">
+              <button type="button" class="nav-button is-secondary" data-action="back">Geri</button>
+            </div>
+          </section>
 
+          <section class="question-screen" data-step="8" data-group="englishLevel">
+            <div class="section-heading">
+              <p class="section-step">Puan kriterleri</p>
+              <h2>Ingilizce avantajin var mi?</h2>
+              <p class="question-note">Buradaki ek puan genelde daha ileri seviye Ingilizce icin dusunulur.</p>
+            </div>
             <fieldset class="question-group">
-              <legend>İngilizce seviyen C1 veya üstü mü?</legend>
+              <legend>Ingilizce seviyen C1 veya ustu mu?</legend>
               <label class="choice">
-                <input type="radio" name="englishLevel" value="no" checked />
-                <span>Hayır</span>
+                <input type="radio" name="englishLevel" value="no" />
+                <span>Hayir</span>
               </label>
               <label class="choice">
                 <input type="radio" name="englishLevel" value="yes" />
                 <span>Evet</span>
               </label>
             </fieldset>
+            <div class="wizard-actions">
+              <button type="button" class="nav-button is-secondary" data-action="back">Geri</button>
+            </div>
+          </section>
 
+          <section class="question-screen" data-step="9" data-group="ageBand">
+            <div class="section-heading">
+              <p class="section-step">Puan kriterleri</p>
+              <h2>Yas araligini sec</h2>
+              <p class="question-note">Yas kriteri puani etkiler ama tek basina sonucu belirlemez.</p>
+            </div>
             <fieldset class="question-group">
-              <legend>Başvuru anındaki yaş aralığın hangisi?</legend>
+              <legend>Basvuru anindaki yas araligin hangisi?</legend>
               <label class="choice">
-                <input type="radio" name="ageBand" value="40plus" checked />
-                <span>40 ve üzeri</span>
+                <input type="radio" name="ageBand" value="40plus" />
+                <span>40 ve uzeri</span>
               </label>
               <label class="choice">
                 <input type="radio" name="ageBand" value="35to39" />
@@ -184,67 +265,91 @@
               </label>
               <label class="choice">
                 <input type="radio" name="ageBand" value="under35" />
-                <span>35 yaş altı</span>
+                <span>35 yas alti</span>
               </label>
             </fieldset>
+            <div class="wizard-actions">
+              <button type="button" class="nav-button is-secondary" data-action="back">Geri</button>
+            </div>
+          </section>
 
+          <section class="question-screen" data-step="10" data-group="germanyStay">
+            <div class="section-heading">
+              <p class="section-step">Puan kriterleri</p>
+              <h2>Almanya gecmisini sec</h2>
+              <p class="question-note">Daha once Almanya'da yasal olarak kaldiysan bu baglantin puana yansiyabilir.</p>
+            </div>
             <fieldset class="question-group">
-              <legend>Son 5 yılda Almanya'da en az 6 ay yasal ve kesintisiz kaldın mı?</legend>
+              <legend>Son 5 yilda Almanya'da en az 6 ay yasal ve kesintisiz kaldin mi?</legend>
               <label class="choice">
-                <input type="radio" name="germanyStay" value="no" checked />
-                <span>Hayır</span>
+                <input type="radio" name="germanyStay" value="no" />
+                <span>Hayir</span>
               </label>
               <label class="choice">
                 <input type="radio" name="germanyStay" value="yes" />
                 <span>Evet</span>
               </label>
             </fieldset>
+            <div class="wizard-actions">
+              <button type="button" class="nav-button is-secondary" data-action="back">Geri</button>
+            </div>
+          </section>
 
+          <section class="question-screen" data-step="11" data-group="partnerEligible">
+            <div class="section-heading">
+              <p class="section-step">Puan kriterleri</p>
+              <h2>Son soru</h2>
+              <p class="question-note">Beraber basvuru ihtimali varsa bu da ek puan saglayabilir.</p>
+            </div>
             <fieldset class="question-group">
-              <legend>Eşin veya partnerin de Fırsat Kartı şartlarını karşılıyor mu?</legend>
+              <legend>Esin veya partnerin de Firsat Karti sartlarini karsiliyor mu?</legend>
               <label class="choice">
-                <input type="radio" name="partnerEligible" value="no" checked />
-                <span>Hayır / birlikte başvurmuyoruz</span>
+                <input type="radio" name="partnerEligible" value="no" />
+                <span>Hayir / birlikte basvurmuyoruz</span>
               </label>
               <label class="choice">
                 <input type="radio" name="partnerEligible" value="yes" />
                 <span>Evet</span>
               </label>
             </fieldset>
+            <div class="wizard-actions">
+              <button type="button" class="nav-button is-secondary" data-action="back">Geri</button>
+            </div>
           </section>
         </form>
 
-        <aside class="card result-card" id="result-card">
-          <p class="result-label">Tahmini sonuç</p>
+        <aside class="card result-card is-hidden" id="result-card">
+          <p class="result-label">Tahmini sonuc</p>
           <div class="score-row">
             <strong id="score-value">0</strong>
             <span>/ 6+</span>
           </div>
-          <p class="status-pill" id="status-pill">Bilgilerine göre hesaplanıyor</p>
+          <p class="status-pill" id="status-pill">Sorular tamamlaninca sonuc burada</p>
           <p class="result-summary" id="result-summary"></p>
 
           <section class="breakdown" aria-labelledby="breakdown-title">
-            <h2 id="breakdown-title">Puan kırılımı</h2>
+            <h2 id="breakdown-title">Puan kirilimi</h2>
             <ul id="breakdown-list"></ul>
           </section>
 
           <section class="card-footnote">
             <p>
-              Bu araç resmi değerlendirme değildir. Belgelerin güncelliği,
-              denklik sonucu ve konsolosluk/kurum incelemesi ayrıca önemlidir.
+              Bu arac resmi degerlendirme degildir. Belgelerin guncelligi,
+              denklik sonucu ve konsolosluk/kurum incelemesi ayrica onemlidir.
             </p>
             <a
               href="https://www.make-it-in-germany.com/en/visa-residence/opportunity-card/job-search"
               target="_blank"
               rel="noreferrer"
             >
-              Resmi “Make it in Germany” sayfasını aç
+              Resmi Make it in Germany sayfasini ac
             </a>
           </section>
         </aside>
       </main>
     </div>
 
-    <script type="module" src="./script.js"></script>
+    <script src="./calculator.browser.js"></script>
+    <script src="./script.js"></script>
   </body>
 </html>
