@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Almanya Fırsat Kartı Puan Hesaplayıcı</title>
+    <meta
+      name="description"
+      content="Almanya Fırsat Kartı için tahmini puanını hesapla. Türkçe, basit ve resmi kriterlere dayalı ön değerlendirme aracı."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <p class="eyebrow">Türkiye'den başvuru düşünenler için</p>
+        <h1>Almanya Fırsat Kartı tahmini puanını hızlıca gör</h1>
+        <p class="hero-copy">
+          Bu araç, Almanya'nın Chancenkarte kriterlerine göre yaklaşık bir ön
+          değerlendirme yapar. Nihai karar her zaman Alman dış temsilcilikleri
+          ve yetkili kurumlarındadır.
+        </p>
+        <div class="hero-badges" aria-label="Araç özellikleri">
+          <span>Tahmini puan</span>
+          <span>Temel uygunluk kontrolü</span>
+          <span>Basit Türkçe</span>
+        </div>
+      </header>
+
+      <main class="layout">
+        <form class="card form-card" id="opportunity-form">
+          <section class="form-section">
+            <div class="section-heading">
+              <p class="section-step">1. Temel uygunluk</p>
+              <h2>Önce başvuru tabanını kontrol et</h2>
+            </div>
+
+            <fieldset class="question-group">
+              <legend>
+                Almanya dışında alınmış, devletçe tanınan bir üniversite diploman
+                veya en az 2 yıllık mesleki yeterliliğin var mı?
+              </legend>
+              <label class="choice">
+                <input type="radio" name="hasFormalQualification" value="yes" checked />
+                <span>Evet</span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="hasFormalQualification" value="no" />
+                <span>Hayır</span>
+              </label>
+            </fieldset>
+
+            <fieldset class="question-group">
+              <legend>
+                Almanya'da tam denklik ya da Almanya'dan alınmış diploma/eğitim
+                durumun var mı?
+              </legend>
+              <label class="choice">
+                <input type="radio" name="hasFullRecognition" value="no" checked />
+                <span>Hayır</span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="hasFullRecognition" value="yes" />
+                <span>Evet</span>
+              </label>
+            </fieldset>
+
+            <fieldset class="question-group">
+              <legend>
+                Geçerli bir dil belgen var mı? En az Almanca A1 veya İngilizce B2
+                gerekiyor.
+              </legend>
+              <label class="choice">
+                <input type="radio" name="meetsLanguageThreshold" value="yes" checked />
+                <span>Evet</span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="meetsLanguageThreshold" value="no" />
+                <span>Hayır</span>
+              </label>
+            </fieldset>
+
+            <div class="info-note">
+              <strong>Finansman notu:</strong> Fırsat Kartı için yaşam masrafını
+              karşılayabildiğini ayrıca göstermen gerekir. Resmi kaynakta 2026
+              için bloke hesap veya eşdeğeriyle aylık net <span id="finance-amount">1.091 €</span>
+              seviyesi referans veriliyor.
+            </div>
+          </section>
+
+          <section class="form-section">
+            <div class="section-heading">
+              <p class="section-step">2. Puan getiren kriterler</p>
+              <h2>Şartlarını seç, puanın anında güncellensin</h2>
+            </div>
+
+            <fieldset class="question-group">
+              <legend>Kısmi denklik veya düzenlenmiş meslekte telafi şartı var mı?</legend>
+              <label class="choice">
+                <input type="radio" name="partialRecognition" value="no" checked />
+                <span>Yok</span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="partialRecognition" value="yes" />
+                <span>Evet, var</span>
+              </label>
+            </fieldset>
+
+            <fieldset class="question-group">
+              <legend>Mesleğin Almanya'nın ihtiyaç duyduğu alanlardan biri mi?</legend>
+              <label class="choice">
+                <input type="radio" name="shortageOccupation" value="no" checked />
+                <span>Bilmiyorum / hayır</span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="shortageOccupation" value="yes" />
+                <span>Evet</span>
+              </label>
+            </fieldset>
+
+            <fieldset class="question-group">
+              <legend>Mezuniyet sonrası ilgili iş tecrüben ne kadar?</legend>
+              <label class="choice">
+                <input type="radio" name="experience" value="0" checked />
+                <span>2 yılın altında</span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="experience" value="2" />
+                <span>Son 5 yılda en az 2 yıl</span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="experience" value="3" />
+                <span>Son 7 yılda en az 5 yıl</span>
+              </label>
+            </fieldset>
+
+            <fieldset class="question-group">
+              <legend>Almanca seviyen ne?</legend>
+              <label class="choice">
+                <input type="radio" name="germanLevel" value="A1" checked />
+                <span>A1</span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="germanLevel" value="A2" />
+                <span>A2</span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="germanLevel" value="B1" />
+                <span>B1</span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="germanLevel" value="B2plus" />
+                <span>B2 veya üstü</span>
+              </label>
+            </fieldset>
+
+            <fieldset class="question-group">
+              <legend>İngilizce seviyen C1 veya üstü mü?</legend>
+              <label class="choice">
+                <input type="radio" name="englishLevel" value="no" checked />
+                <span>Hayır</span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="englishLevel" value="yes" />
+                <span>Evet</span>
+              </label>
+            </fieldset>
+
+            <fieldset class="question-group">
+              <legend>Başvuru anındaki yaş aralığın hangisi?</legend>
+              <label class="choice">
+                <input type="radio" name="ageBand" value="40plus" checked />
+                <span>40 ve üzeri</span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="ageBand" value="35to39" />
+                <span>35-39</span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="ageBand" value="under35" />
+                <span>35 yaş altı</span>
+              </label>
+            </fieldset>
+
+            <fieldset class="question-group">
+              <legend>Son 5 yılda Almanya'da en az 6 ay yasal ve kesintisiz kaldın mı?</legend>
+              <label class="choice">
+                <input type="radio" name="germanyStay" value="no" checked />
+                <span>Hayır</span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="germanyStay" value="yes" />
+                <span>Evet</span>
+              </label>
+            </fieldset>
+
+            <fieldset class="question-group">
+              <legend>Eşin veya partnerin de Fırsat Kartı şartlarını karşılıyor mu?</legend>
+              <label class="choice">
+                <input type="radio" name="partnerEligible" value="no" checked />
+                <span>Hayır / birlikte başvurmuyoruz</span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="partnerEligible" value="yes" />
+                <span>Evet</span>
+              </label>
+            </fieldset>
+          </section>
+        </form>
+
+        <aside class="card result-card" id="result-card">
+          <p class="result-label">Tahmini sonuç</p>
+          <div class="score-row">
+            <strong id="score-value">0</strong>
+            <span>/ 6+</span>
+          </div>
+          <p class="status-pill" id="status-pill">Bilgilerine göre hesaplanıyor</p>
+          <p class="result-summary" id="result-summary"></p>
+
+          <section class="breakdown" aria-labelledby="breakdown-title">
+            <h2 id="breakdown-title">Puan kırılımı</h2>
+            <ul id="breakdown-list"></ul>
+          </section>
+
+          <section class="card-footnote">
+            <p>
+              Bu araç resmi değerlendirme değildir. Belgelerin güncelliği,
+              denklik sonucu ve konsolosluk/kurum incelemesi ayrıca önemlidir.
+            </p>
+            <a
+              href="https://www.make-it-in-germany.com/en/visa-residence/opportunity-card/job-search"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Resmi “Make it in Germany” sayfasını aç
+            </a>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <script type="module" src="./script.js"></script>
+  </body>
+</html>
